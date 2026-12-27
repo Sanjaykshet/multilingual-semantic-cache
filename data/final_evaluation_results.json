@@ -1,0 +1,215 @@
+{
+  "evaluation_date": "2026-12-26T17:50:43.643568+00:00",
+  "embedding_model": "paraphrase-multilingual-mpnet-base-v2",
+  "dataset_size": 100,
+  "dataset_verification": {
+    "passed": true,
+    "faq_count": 30,
+    "unique_faq_ids": 30,
+    "test_dataset_size": 100,
+    "paraphrased_questions": 60,
+    "unrelated_questions": 40,
+    "two_variations_per_faq": true,
+    "valid_labels": true,
+    "language_distribution": {
+      "en": 50,
+      "hinglish": 25,
+      "hi": 25
+    }
+  },
+  "threshold_comparison": [
+    {
+      "threshold": 0.75,
+      "total_queries": 100,
+      "cache_hits": 38,
+      "cache_misses": 62,
+      "hit_rate": 38.0,
+      "false_hits": 0,
+      "avg_latency_ms": 0.41,
+      "p50_latency_ms": 0.4,
+      "p95_latency_ms": 0.6
+    },
+    {
+      "threshold": 0.8,
+      "total_queries": 100,
+      "cache_hits": 27,
+      "cache_misses": 73,
+      "hit_rate": 27.0,
+      "false_hits": 0,
+      "avg_latency_ms": 0.33,
+      "p50_latency_ms": 0.31,
+      "p95_latency_ms": 0.55
+    },
+    {
+      "threshold": 0.85,
+      "total_queries": 100,
+      "cache_hits": 15,
+      "cache_misses": 85,
+      "hit_rate": 15.0,
+      "false_hits": 0,
+      "avg_latency_ms": 0.35,
+      "p50_latency_ms": 0.31,
+      "p95_latency_ms": 0.61
+    },
+    {
+      "threshold": 0.9,
+      "total_queries": 100,
+      "cache_hits": 8,
+      "cache_misses": 92,
+      "hit_rate": 8.0,
+      "false_hits": 0,
+      "avg_latency_ms": 0.32,
+      "p50_latency_ms": 0.31,
+      "p95_latency_ms": 0.37
+    },
+    {
+      "threshold": 0.95,
+      "total_queries": 100,
+      "cache_hits": 2,
+      "cache_misses": 98,
+      "hit_rate": 2.0,
+      "false_hits": 0,
+      "avg_latency_ms": 0.3,
+      "p50_latency_ms": 0.3,
+      "p95_latency_ms": 0.33
+    }
+  ],
+  "recommended_threshold": 0.75,
+  "negation_guard_results": {
+    "passed": true,
+    "total_cases": 6,
+    "passed_cases": 6,
+    "cases": [
+      {
+        "case_id": 1,
+        "cached_question": "Can I get a refund?",
+        "query": "Can I not get a refund?",
+        "record_verified_in_qdrant": true,
+        "query_negation_detected": true,
+        "similarity_score": 0.9479,
+        "hit": false,
+        "reason": "negation_guard",
+        "passed": true
+      },
+      {
+        "case_id": 2,
+        "cached_question": "Is cash on delivery available?",
+        "query": "No cash on delivery option?",
+        "record_verified_in_qdrant": true,
+        "query_negation_detected": true,
+        "similarity_score": 0.8856,
+        "hit": false,
+        "reason": "negation_guard",
+        "passed": true
+      },
+      {
+        "case_id": 3,
+        "cached_question": "How can I cancel my order?",
+        "query": "Main apna order cancel nahi kar sakta kya?",
+        "record_verified_in_qdrant": true,
+        "query_negation_detected": true,
+        "similarity_score": 0.7821,
+        "hit": false,
+        "reason": "negation_guard",
+        "passed": true
+      },
+      {
+        "case_id": 4,
+        "cached_question": "Can I return a damaged product?",
+        "query": "I never want to return a damaged product",
+        "record_verified_in_qdrant": true,
+        "query_negation_detected": true,
+        "similarity_score": 0.704,
+        "hit": false,
+        "reason": "negation_guard",
+        "passed": true
+      },
+      {
+        "case_id": 5,
+        "cached_question": "How can I apply a discount coupon?",
+        "query": "Discount coupon mat lagao",
+        "record_verified_in_qdrant": true,
+        "query_negation_detected": true,
+        "similarity_score": 0.7772,
+        "hit": false,
+        "reason": "negation_guard",
+        "passed": true
+      },
+      {
+        "case_id": 6,
+        "cached_question": "Can I modify my order after placing it?",
+        "query": "Order modify nahin karna hai",
+        "record_verified_in_qdrant": true,
+        "query_negation_detected": true,
+        "similarity_score": 0.7237,
+        "hit": false,
+        "reason": "negation_guard",
+        "passed": true
+      }
+    ]
+  },
+  "cache_hygiene_results": {
+    "passed": true,
+    "ttl_expiration": {
+      "passed": true,
+      "hit": false,
+      "reason": "expired"
+    },
+    "user_specific_filter": {
+      "passed": true,
+      "order_id_blocked": true,
+      "customer_name_blocked": true,
+      "phone_blocked": true,
+      "normal_faq_allowed": true,
+      "support_email_allowed": true
+    }
+  },
+  "functional_verification": {
+    "passed": true,
+    "checks": {
+      "collection_separation": true,
+      "cache_miss_and_groq": true,
+      "cache_insertion": true,
+      "repeated_question_hit": true,
+      "paraphrase_hit": true,
+      "unrelated_question_miss": true,
+      "persistence_after_restart": true
+    },
+    "paraphrase_diagnostics": {
+      "cached_question": "What is the return policy?",
+      "test_paraphrase": "What is your policy for returning a product?",
+      "similarity_score": 0.7605,
+      "configured_threshold": 0.75,
+      "reason": "cache_hit",
+      "hit": true,
+      "collection_name": "semantic_cache",
+      "record_present_in_qdrant": true,
+      "embedding_model": "paraphrase-multilingual-mpnet-base-v2",
+      "cached_vector_dim": 768,
+      "paraphrase_vector_dim": 768,
+      "collection_vector_dim": 768,
+      "expected_vector_dim": 768,
+      "qdrant_distance": "Cosine",
+      "negation_mismatch": false,
+      "ttl_expired": false
+    }
+  },
+  "performance_metrics": {
+    "recommended_threshold_hit_rate_percent": 38.0,
+    "recommended_threshold_false_hits": 0,
+    "llm_calls_reduced_percent": 38.0,
+    "cache_latency_ms": {
+      "avg": 0.41,
+      "p50": 0.4,
+      "p95": 0.6
+    },
+    "baseline_rag_llm_latency_ms": {
+      "avg": 1061.6348,
+      "p50": 462.7601,
+      "p95": 3886.9025
+    },
+    "logging_metrics_passed": true,
+    "summary": "Cache hit rate: 38.0% on 100 test questions at threshold 0.75 with 0 false hits; LLM calls reduced by 38.0%; average latency reduced from 1061.63 ms to 0.41 ms."
+  },
+  "overall_test_status": "PASS"
+}
